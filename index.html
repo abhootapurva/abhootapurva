@@ -11,86 +11,156 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Karla:wght@400;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,700&family=Noto+Serif+Kannada:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f5f7f9;--ink:#172138;--soft:#4d5870;--pencil:#1f4bc4;--yellow:#f4bc0c;--red:#80202e;--rule:#cfd6e0}
+:root{--indigo:#22155c;--pink:#b5175c;--sun:#ffc033;--teal:#05655a;--coral:#c4471c;--cream:#fff5e1;--ink:#1c1b3a;--soft:#524f6e}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 Karla,system-ui,sans-serif}
-h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.2;margin:0 0 .6em;font-weight:500}
-h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px;margin-bottom:.25em}
-a{color:var(--pencil);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-section{padding:72px 0}
-.btn{display:inline-block;background:var(--ink);color:#fff;padding:12px 22px;border-radius:3px;text-decoration:none;font-weight:700}
-.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.65 Karla,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.15;margin:0 0 .5em;font-weight:500}
+h2{font-size:clamp(34px,5.5vw,58px);font-weight:700}h3{font-size:22px}
+a{color:#1f4bc4;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{position:relative;padding:80px 0 104px;background:var(--bg)}
+section::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:36px;background:var(--bg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='36' preserveAspectRatio='none'%3E%3Cpath d='M0 36V18C40 0 80 0 120 18s80 18 120 0v18z'/%3E%3C/svg%3E") repeat-x 0 0/240px 36px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='36' preserveAspectRatio='none'%3E%3Cpath d='M0 36V18C40 0 80 0 120 18s80 18 120 0v18z'/%3E%3C/svg%3E") repeat-x 0 0/240px 36px}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--pink);color:#fff;padding:14px 26px;border-radius:40px;text-decoration:none;font:700 17px Karla,system-ui,sans-serif}
+
+nav{position:sticky;top:0;z-index:5;background:var(--indigo)}
+nav .wrap{display:flex;gap:6px;align-items:center;min-height:62px;overflow-x:auto;white-space:nowrap}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:6px 13px;border-radius:30px}
+nav a:hover{background:var(--sun);color:var(--indigo)}
+nav .name{font:700 20px Literata,serif;color:var(--sun);margin-right:auto;padding-left:0}
+nav .name:hover{background:none;color:#fff}
+
+header{background:radial-gradient(circle at 80% 40%,#8a1f78 0,transparent 55%),linear-gradient(140deg,var(--indigo),#4a1670 60%,#8c1b63);color:#fff;padding:76px 0 112px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+header .brand{color:var(--sun);font:600 30px/1.2 Caveat,cursive;margin:0 0 14px}
+header h1{font-size:clamp(40px,6vw,72px);font-weight:700;max-width:13ch}
+header .intro{max-width:52ch;color:#f3e7ff;font-size:19px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+header .btn{background:var(--sun);color:var(--indigo)}
+header .btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.art{width:100%;height:auto}
+.rise{animation:rise 7s ease-in-out infinite alternate}
+.rise:nth-of-type(even){animation-delay:-3.5s}
+@keyframes rise{to{transform:translateY(-12px)}}
+
+#english{--bg:var(--cream)}
+#english h2{color:var(--indigo)}
+.toc{list-style:none;margin:28px 0 36px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:26px}
+.toc li{grid-column:span 2;display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(34,21,92,.12);transition:transform .2s,box-shadow .2s}
+.toc li:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(34,21,92,.2)}
+.toc li:nth-child(-n+2){grid-column:span 3}
+.toc svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.toc li>div{padding:20px 22px 24px}
+.toc time{display:block;color:var(--pink);font-weight:700;font-size:14px;margin-bottom:8px}
+.toc h3 a{color:var(--ink);text-decoration:none}
+.toc p{margin:0;color:var(--soft)}
+
+#notes{--bg:#0f6e63;color:#fff}
+#notes h2{color:var(--sun)}
+#notes a{color:#fff;font-weight:700}
+.nwall{list-style:none;margin:40px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px 24px;align-items:start}
+.nwall li{position:relative;background:#fff1a8;color:var(--ink);padding:30px 22px 22px;border-radius:4px 4px 22px 4px;box-shadow:0 14px 22px rgba(0,30,25,.35);overflow-wrap:anywhere;transform:rotate(-1.2deg)}
+.nwall li::before{content:"";position:absolute;top:-10px;left:50%;width:74px;height:22px;margin-left:-37px;background:rgba(255,255,255,.6);transform:rotate(-3deg)}
+.nwall li[hidden]{display:none}
+.nwall li:nth-child(5n+2){background:#ffd3e2;transform:rotate(1deg)}
+.nwall li:nth-child(5n+3){background:#c9f0ff;transform:rotate(-.5deg)}
+.nwall li:nth-child(5n+4){background:#d9f7c4;transform:rotate(1.4deg)}
+.nwall li:nth-child(5n){background:#fff;transform:rotate(-1deg)}
+.nwall time{font:600 23px/1 Caveat,cursive;color:var(--pink)}
+.nwall p{margin:8px 0 0;white-space:pre-line}
+.nwall summary{cursor:pointer;color:#1f4bc4;font-weight:700;margin-top:10px}
+#more{background:var(--sun);color:var(--indigo);margin-right:18px}
+
+#kannada{--bg:#8c1538;color:#fff}
+#kannada [lang=kn]{font-family:'Noto Serif Kannada',serif}
+#kannada h2{color:var(--sun);font-size:clamp(44px,8vw,88px);line-height:1.5;margin:0}
+#kannada .sub{font-size:24px;margin:0}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px;margin:40px 0 48px;align-items:start}
+#kannada details{--c:var(--sun);--t:var(--indigo)}
+#kannada details:nth-child(5n+2){--c:#12897a;--t:#fff}
+#kannada details:nth-child(5n+3){--c:#3b2a9a;--t:#fff}
+#kannada details:nth-child(5n+4){--c:#e4602f;--t:#1c0d05}
+#kannada details:nth-child(5n){--c:#f7e9d0;--t:#8c1538}
+#kannada summary{list-style:none;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:260px;padding:24px 22px 24px 30px;background:var(--c);color:var(--t);border-radius:6px 16px 16px 6px;box-shadow:inset 12px 0 0 rgba(0,0,0,.18),0 16px 26px rgba(40,0,15,.45);font:700 23px/1.7 'Noto Serif Kannada',serif;transition:transform .2s}
+#kannada summary::-webkit-details-marker{display:none}
+#kannada summary::after{content:"ಓದಿ";position:absolute;bottom:14px;font-size:15px;font-weight:400;border-bottom:2px solid}
+#kannada summary:hover{transform:translateY(-6px) rotate(-1deg)}
+#kannada details[open]{grid-column:1/-1;background:#fffaf0;color:var(--ink);border-radius:20px;overflow:hidden;border-top:12px solid var(--c)}
+#kannada details[open] summary{min-height:0;box-shadow:none;border-radius:0;background:none;color:#8c1538;font-size:28px;transform:none;padding:28px 24px 12px}
+#kannada details[open] summary::after{content:"ಮುಚ್ಚಿ";position:static;margin-left:18px}
+#kannada details div{max-width:720px;margin:0 auto;padding:8px 24px 36px;font-size:18px;line-height:2.1}
+.shelf{border:2px dashed rgba(255,255,255,.5);border-radius:18px;padding:24px 28px;max-width:520px;line-height:2.1}
+.shelf h3{color:var(--sun)}.shelf p{margin:0}
+
+#about{--bg:#0b3f66;color:#fff}
+.about{display:grid;grid-template-columns:440px 1fr;gap:64px;align-items:start}
+.photo{position:relative;margin:0;width:100%;aspect-ratio:794/559;border-radius:24px;overflow:hidden;display:grid;place-items:center;background:var(--pink);font:700 68px Literata,serif;box-shadow:16px 16px 0 var(--sun);transform:rotate(-1.5deg)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#about h2,#about h3{color:var(--sun)}
+#about h3{margin-top:36px}
+.cred{list-style:none;margin:0;padding:0 0 0 30px;border-left:4px solid var(--sun)}
+.cred li{position:relative;padding:14px 18px;margin-bottom:14px;background:rgba(255,255,255,.1);border-radius:14px}
+.cred li::before{content:"";position:absolute;left:-41px;top:22px;width:18px;height:18px;border-radius:50%;background:var(--pink);border:4px solid var(--sun)}
+.cred strong{display:block}.cred span{color:#cfe6ff;font-size:15px}
+
+#readers{--bg:var(--sun);text-align:center}
+#readers h2{color:var(--indigo)}
+.nums{display:flex;flex-wrap:wrap;justify-content:center;gap:48px;margin:36px 0}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:center;width:250px;height:250px;border-radius:50%;background:var(--indigo);color:#fff;padding:24px;box-shadow:12px 12px 0 var(--pink)}
+.nums dd{margin:0;font:700 72px/1.1 Literata,serif;color:var(--sun)}
+.nums dt{font-size:15px}
+
+#subscribe{--bg:#efe7ff}
+#subscribe h2{color:var(--indigo);font-size:clamp(28px,3.5vw,38px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:32px}
+.two>div{background:#fff;border-radius:24px;padding:36px;box-shadow:0 12px 30px rgba(34,21,92,.12);border-top:12px solid var(--pink)}
+.two>div+div{border-top-color:var(--teal)}
+
+footer{background:var(--indigo);color:#fff;padding:44px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+footer a{color:var(--indigo);background:var(--sun);text-decoration:none;font-weight:700;padding:8px 18px;border-radius:30px}
+footer span{margin-left:auto;color:#d9d2ff}
+
+@media(max-width:900px){.hero,.about{grid-template-columns:1fr}.art{max-width:420px;margin:0 auto}.photo{width:calc(100% - 16px)}.toc li,.toc li:nth-child(n){grid-column:span 3}}
+@media(max-width:640px){.toc li,.toc li:nth-child(n){grid-column:1/-1}.books{grid-template-columns:repeat(2,1fr);gap:16px}#kannada summary{min-height:210px;font-size:19px}footer span{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<style>
-nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;gap:20px;align-items:center;min-height:56px;overflow-x:auto;white-space:nowrap}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-nav .name{font-family:Literata,serif;font-size:18px;margin-right:auto}
-</style>
 <nav><div class="wrap"><a class="name" href="#top">Mahantesh Swami</a><a href="#english">English</a><a href="#notes">Notes</a><a href="#kannada" lang="kn">ಕನ್ನಡ</a><a href="#about">About</a><a href="#readers">Readers</a><a href="#subscribe">Subscribe</a></div></nav>
 
-<style>
-header{padding:56px 0}
-header>.wrap>p.brand{color:var(--red);font:700 24px/1.6 'Noto Serif Kannada',Literata,serif;margin:0 0 12px}
-header h1{font-size:clamp(34px,6vw,62px);max-width:17ch;font-weight:400}
-header>.wrap>p{max-width:54ch;color:var(--soft);font-size:19px}
-.sheet{margin:36px 0;border-left:3px solid var(--red);padding:4px 0 4px 24px;max-width:720px}
-.sheet p{margin:0 0 4px;color:var(--soft);font-size:15px}
-.edit{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:30px 0 12px;font:400 clamp(20px,3vw,26px)/1.5 Literata,serif;color:var(--ink);cursor:pointer}
-.edit s{text-decoration-color:transparent;transition:text-decoration-color .3s}
-.edit em{display:none;font:600 1.2em/1.1 Caveat,cursive;color:var(--pencil);margin-left:10px}
-.edit[aria-pressed=true] s{text-decoration:line-through 3px var(--pencil);color:var(--soft)}
-.edit[aria-pressed=true] em{display:inline}
-.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-</style>
-<header id="top"><div class="wrap">
-<p class="brand">Mahantesh Swami</p>
+<header id="top"><div class="wrap hero">
+<div><p class="brand">Mahantesh Swami</p>
 <h1>I write to catch the quiet editor at work.</h1>
-<p>Most of us don't evaluate our lives. We evaluate a story about them, and someone inside keeps cutting the parts we aren't ready to face. I'm Mahantesh Swami: corporate leader, writer in English and Kannada, and coach in the making.</p>
-<div class="acts"><a class="btn" href="https://mahapriya.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a><a class="btn line" href="#english">Read the essays</a></div>
+<p class="intro">Most of us don't evaluate our lives. We evaluate a story about them, and someone inside keeps cutting the parts we aren't ready to face. I'm Mahantesh Swami: corporate leader, writer in English and Kannada, and coach in the making.</p>
+<div class="acts"><a class="btn" href="https://mahapriya.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a><a class="btn line" href="#english">Read the essays</a></div></div>
+<svg class="art" viewBox="0 0 420 400" aria-hidden="true">
+<circle cx="210" cy="180" r="150" fill="#ffc033"/><circle cx="210" cy="180" r="178" fill="none" stroke="#ffc033" stroke-width="3" stroke-dasharray="2 16" stroke-linecap="round"/>
+<g font-family="'Noto Serif Kannada',Literata,serif" font-weight="700" text-anchor="middle">
+<g class="rise"><circle cx="112" cy="128" r="34" fill="#b5175c"/><path fill="#fff" transform="translate(89.33 142.74) scale(0.05340 -0.05340)" d="M799 313Q799 202 758.5 130.0Q718 58 633.5 23.0Q549 -12 418 -12Q295 -12 213.0 23.5Q131 59 90.5 130.5Q50 202 50 308Q50 384 77.0 441.5Q104 499 150.5 531.5Q197 564 254 564Q298 564 326.0 544.0Q354 524 367.0 490.5Q380 457 380 416Q380 352 352.0 312.0Q324 272 264 272Q208 272 177.0 310.0Q146 348 146 409Q146 424 148.5 437.5Q151 451 154 458L171 446Q151 430 137.0 410.5Q123 391 116.5 367.5Q110 344 110 315Q110 276 125.0 244.0Q140 212 175.0 188.0Q210 164 269.5 151.0Q329 138 417 138Q512 138 573.5 153.5Q635 169 671.0 196.0Q707 223 721.5 257.5Q736 292 736 331Q736 370 725.0 399.0Q714 428 692.5 444.5Q671 461 640 461Q613 461 597.0 448.0Q581 435 581 412Q581 392 593.5 378.5Q606 365 628.0 358.0Q650 351 678 351V253H401L407 355H490Q508 355 526.0 354.5Q544 354 560 352Q527 369 507.5 395.5Q488 422 488 459Q488 504 521.0 534.0Q554 564 610 564Q670 564 712.5 530.0Q755 496 777.0 439.0Q799 382 799 313ZM200 418Q200 399 215.0 387.5Q230 376 261 376Q295 376 309.5 388.5Q324 401 324 418Q324 435 309.5 447.0Q295 459 262 459Q230 459 215.0 447.5Q200 436 200 418Z"/></g>
+<g class="rise"><circle cx="208" cy="72" r="28" fill="#05655a"/><text x="208" y="83" font-size="32" fill="#fff">A</text></g>
+<g class="rise"><circle cx="312" cy="122" r="36" fill="#22155c"/><path fill="#ffc033" transform="translate(297.07 141.39) scale(0.05044 -0.05044)" d="M291 -12Q232 -12 188.5 9.0Q145 30 122.0 66.0Q99 102 99 146Q99 194 122.5 229.0Q146 264 182 283L174 272Q155 271 133.0 269.5Q111 268 86 268H55L63 365H250Q259 373 265.0 382.5Q271 392 271 405Q271 416 268.5 424.5Q266 433 261 439H334Q338 429 339.5 420.5Q341 412 341 402Q341 392 339.5 382.5Q338 373 334 365H525V268H498Q470 268 448.5 269.5Q427 271 407 272L401 283Q437 264 460.5 229.0Q484 194 484 146Q484 102 461.0 66.0Q438 30 394.5 9.0Q351 -12 291 -12ZM292 126Q330 126 353.0 135.0Q376 144 387.0 159.5Q398 175 398 196Q398 221 386.0 238.5Q374 256 350.5 265.0Q327 274 292 274Q257 274 233.0 264.5Q209 255 197.0 237.5Q185 220 185 196Q185 174 197.0 158.0Q209 142 232.5 134.0Q256 126 292 126ZM54 433 63 561H340Q380 561 405.0 567.0Q430 573 444 587Q462 605 462 637Q462 666 449.0 691.5Q436 717 410 746L457 781Q497 738 517.5 691.0Q538 644 538 596Q538 558 526.5 528.0Q515 498 491 476Q466 454 429.0 443.5Q392 433 330 433Z"/></g>
+<g class="rise"><circle cx="220" cy="164" r="24" fill="#fff"/><text x="220" y="174" font-size="30" fill="#c4471c">?</text></g></g>
+<path d="M36 252Q124 214 210 262Q296 214 384 252V350Q296 318 210 362Q124 318 36 350Z" fill="#c4471c"/>
+<path d="M50 242Q128 208 210 256V346Q128 306 50 332ZM370 242Q292 208 210 256V346Q292 306 370 332Z" fill="#fff5e1"/>
+<g stroke="#22155c" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"><path d="M74 258q52-14 112 14M74 280q52-14 112 14M74 302q52-14 82 6M346 258q-52-14-112 14M346 280q-52-14-112 14M346 302q-52-14-82 6"/></g>
+</svg>
 </div></header>
 
-<style>
-.toc{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.toc li{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--rule)}
-.toc time{color:var(--soft);font-size:15px;padding-top:3px}
-.toc h3 a{color:var(--ink);text-decoration:none}.toc h3 a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:4px}
-.toc p{margin:0;color:var(--soft)}
-.notes{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
-.notes blockquote{margin:0;font:400 19px/1.6 Literata,serif;border-top:4px solid var(--yellow);padding-top:14px}
-@media(max-width:560px){.toc li{grid-template-columns:1fr;gap:4px}}
-</style>
 <section id="english"><div class="wrap">
 <h2>Essays in English</h2>
 <ol class="toc" reversed>
-<li><time datetime="2026-12-20">20 Dec 2026</time><div><h3><a href="https://mahapriya.substack.com/p/the-arrow-runs-both-ways-35a" target="_blank" rel="noopener">The Arrow Runs Both Ways</a></h3><p>Success creates a certain mood. Science says the mood can return the favour, if you borrow the right one.</p></div></li>
-<li><time datetime="2026-12-13">13 Dec 2026</time><div><h3><a href="https://mahapriya.substack.com/p/your-problem-isnt-the-wall-its-where" target="_blank" rel="noopener">Your Problem Isn't the Wall. It's Where You're Standing.</a></h3><p>Step back, and a dead end can turn into a door.</p></div></li>
-<li><time datetime="2026-12-06">6 Dec 2026</time><div><h3><a href="https://mahapriya.substack.com/p/your-read-later-folder-is-lying-to" target="_blank" rel="noopener">Your "Read Later" Folder Is Lying to You</a></h3><p>How the mind talks you out of what you ought to do, and how to catch it in the act.</p></div></li>
-<li><time datetime="2026-12-06">6 Dec 2026</time><div><h3><a href="https://mahapriya.substack.com/p/the-coach-who-lives-inside-your-head" target="_blank" rel="noopener">The Coach Who Lives Inside Your Head</a></h3><p>What happens when your inner voice stops judging and starts asking better questions.</p></div></li>
-<li><time datetime="2026-11-10">10 Nov 2026</time><div><h3><a href="https://mahapriya.substack.com/p/why-you-are-tired-when-you-have-done" target="_blank" rel="noopener">Why You Are Tired When You Have Done Nothing</a></h3><p>Every unfinished decision is still running in the background of your mind.</p></div></li>
+<li><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#22155c"/><g fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path stroke="#ffc033" d="M60 64H250M222 38l30 26-30 26"/><path stroke="#ff6fa5" d="M260 124H70M98 98l-30 26 30 26"/></g></svg><div><time datetime="2026-12-20">20 Dec 2026</time><h3><a href="https://mahapriya.substack.com/p/the-arrow-runs-both-ways-35a" target="_blank" rel="noopener">The Arrow Runs Both Ways</a></h3><p>Success creates a certain mood. Science says the mood can return the favour, if you borrow the right one.</p></div></li>
+<li><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#c4471c"/><g fill="#ffd9a0"><path d="M90 20h60v30H90zM156 20h60v30h-60zM60 56h56v30H60zM122 56h60v30h-60zM188 56h56v30h-56z"/><path d="M90 92h40v68H90zM190 92h26v30h-26zM190 128h54v32h-54z"/></g><path d="M134 160V98q21-24 50 0v62z" fill="#22155c"/><circle cx="172" cy="128" r="5" fill="#ffc033"/></svg><div><time datetime="2026-12-13">13 Dec 2026</time><h3><a href="https://mahapriya.substack.com/p/your-problem-isnt-the-wall-its-where" target="_blank" rel="noopener">Your Problem Isn't the Wall. It's Where You're Standing.</a></h3><p>Step back, and a dead end can turn into a door.</p></div></li>
+<li><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#05655a"/><path d="M70 50h60l16 18h104v90H70z" fill="#ffc033"/><path d="M88 34h130v70H88z" fill="#fff" transform="rotate(-5 150 70)"/><path d="M70 82h180v76H70z" fill="#ffd873"/><circle cx="246" cy="52" r="30" fill="#fff"/><path d="M246 32v20l14 10" stroke="#b5175c" stroke-width="6" fill="none" stroke-linecap="round"/></svg><div><time datetime="2026-12-06">6 Dec 2026</time><h3><a href="https://mahapriya.substack.com/p/your-read-later-folder-is-lying-to" target="_blank" rel="noopener">Your "Read Later" Folder Is Lying to You</a></h3><p>How the mind talks you out of what you ought to do, and how to catch it in the act.</p></div></li>
+<li><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#b5175c"/><path d="M92 170v-34c-30-22-32-78 4-100 40-26 104-6 104 42l18 30h-18v22q0 14-18 12l-20-2v30z" fill="#fff5e1"/><path d="M200 24h90v54h-52l-22 18 6-18h-22z" fill="#ffc033"/><text x="245" y="66" font-size="42" font-weight="700" text-anchor="middle" fill="#22155c" font-family="Literata,serif">?</text></svg><div><time datetime="2026-12-06">6 Dec 2026</time><h3><a href="https://mahapriya.substack.com/p/the-coach-who-lives-inside-your-head" target="_blank" rel="noopener">The Coach Who Lives Inside Your Head</a></h3><p>What happens when your inner voice stops judging and starts asking better questions.</p></div></li>
+<li><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#3b2a9a"/><rect x="70" y="58" width="164" height="76" rx="14" fill="none" stroke="#fff" stroke-width="9"/><rect x="240" y="80" width="14" height="32" rx="4" fill="#fff"/><rect x="84" y="72" width="30" height="48" rx="5" fill="#ff6fa5"/><g fill="none" stroke="#ffc033" stroke-width="6" stroke-linecap="round"><path d="M140 96h.1M168 96h.1M196 96h.1" stroke-width="13"/><path d="M250 44h20l-20 20h20M272 16h14l-14 14h14"/></g></svg><div><time datetime="2026-11-10">10 Nov 2026</time><h3><a href="https://mahapriya.substack.com/p/why-you-are-tired-when-you-have-done" target="_blank" rel="noopener">Why You Are Tired When You Have Done Nothing</a></h3><p>Every unfinished decision is still running in the background of your mind.</p></div></li>
 </ol>
 <p><a href="https://mahapriya.substack.com/archive" target="_blank" rel="noopener">All essays on Substack</a>. For quantum physics and philosophy, read my second publication, <a href="https://aham0.substack.com" target="_blank" rel="noopener">Aham</a>.</p>
 </div></section>
 
-<style>
-#notes{background:#eaf7f4}
-#notes h2{color:var(--teal)}
-.nwall{list-style:none;margin:32px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;align-items:start}
-.nwall li{--c:var(--indigo);background:#fff;border-top:6px solid var(--c);border-radius:14px;padding:18px 20px;box-shadow:0 6px 18px rgba(5,101,90,.1);overflow-wrap:anywhere}
-.nwall li[hidden]{display:none}
-.nwall li:nth-child(5n+2){--c:var(--pink)}.nwall li:nth-child(5n+3){--c:var(--sun)}.nwall li:nth-child(5n+4){--c:var(--teal)}.nwall li:nth-child(5n){--c:var(--coral)}
-.nwall time{font-size:14px;font-weight:700;color:var(--soft)}
-.nwall p{margin:8px 0 0;white-space:pre-line}
-.nwall summary{cursor:pointer;color:var(--pencil);font-weight:700;margin-top:10px}
-#more{border:0;cursor:pointer;font:700 17px Karla,system-ui,sans-serif;background:var(--teal);border-radius:30px;margin-right:16px}
-</style>
 <section id="notes"><div class="wrap">
 <h2>Notes from the margin</h2>
 <p>Small thoughts scribbled beside the big ones. First shared on Substack Notes, newest first.</p>
@@ -494,20 +564,11 @@ When a problem is "mine," the ego fuses with it — reasoning narrows, emotion t
 <button id="more" class="btn" type="button" hidden>Show more notes</button><a href="https://mahapriya.substack.com/notes" target="_blank" rel="noopener">Follow new notes on Substack</a>
 </div></section>
 
-<style>
-#kannada{background:var(--red);color:#fff;border-top:10px solid var(--yellow)}
-#kannada [lang=kn]{font-family:'Noto Serif Kannada',serif;line-height:2}
-#kannada h2 span{color:var(--yellow)}
-#kannada details{border-top:1px solid rgba(255,255,255,.35);max-width:760px}
-#kannada summary{cursor:pointer;padding:18px 0;font:700 21px/1.6 'Noto Serif Kannada',serif}
-#kannada details div{padding-bottom:20px}
-.shelf{margin-top:36px;max-width:760px}
-#kannada a{color:var(--yellow)}
-</style>
 <section id="kannada"><div class="wrap">
 <h2><span lang="kn">ಅಭೂತಪೂರ್ವ</span></h2>
-<p style="font-size:21px;margin-top:0"><span lang="kn">ಕನ್ನಡ ಬರಹಗಳು</span></p>
+<p class="sub"><span lang="kn">ಕನ್ನಡ ಬರಹಗಳು</span></p>
 <p>Where my stories come home.</p>
+<div class="books">
 <details lang="kn"><summary>ಮೂರನೇ ಮೆಟ್ಟಿಲು</summary><div>
 <p><strong>ಸರಿಯುವ ಅಳತೆಗೋಲು: ಕಡಿಮೆಯಾದದ್ದೇ ‘ಸಹಜ’ ಆಗುವ ಬಗೆ</strong></p>
 <img src="mooraneya-mettilu.png" alt="ರೇಖಾಚಿತ್ರ: ಹೊಳೆದಂಡೆಯ ಮೇಲೆ ಅಜ್ಜ ಮತ್ತು ಮಗು. ಇಂದಿನ ತೆಳು ಹೊಳೆ ಗಾಢ ರೇಖೆಯಲ್ಲಿ, ಅಜ್ಜನ ನೆನಪಿನ ತುಂಬು ಹೊಳೆ ಮಸುಕಾದ ಚುಕ್ಕಿರೇಖೆಗಳಲ್ಲಿ." width="1200" height="864" loading="lazy" style="max-width:100%;height:auto;border-radius:10px">
@@ -587,17 +648,10 @@ When a problem is "mine," the ego fuses with it — reasoning narrows, emotion t
 <p>ಇದನ್ನು ಓದುವಾಗ ನಮಗೆ ಅಯ್ಯೋ ಅದರಲ್ಲೇನು ತಪ್ಪಿದೆ, ಅವರವರು ತಮ್ಮ ಪರಿಸರಕ್ಕೆ ಹೊಂದಿಕೊಂಡು ಬದುಕುತ್ತಾರೆ. ಹುಟ್ಟಿದಾರಭ್ಯ ನಮ್ಮ ಸುತ್ತಲಿನ ಪರಿಸರಕ್ಕೆ ತಕ್ಕಂತೆ ಮನುಷ್ಯ ಹೊಂದಾಣಿಕೆ, ಕಲಿಕೆ ಮಾಡುತ್ತಾ ಹೋಗುತ್ತಾನೆ. ಆತ ಯಾರಿಗೂ ಮೇಲೂ - ಕೀಳು ಅಲ್ಲ. ಆ ಸುತ್ತಲಿನ ಪರಿಸರಕ್ಕೆ ತಕ್ಕಂತೆ ಆತನ ಬೆಳವಣಿಗೆ ಮತ್ತು ಬದುಕಿ ಬೆಳೆಯುವುದಕ್ಕೆ ಬೇಕಾದ ಅವಶ್ಯಕತೆಗಳನ್ನು ಆತ ಕಲಿಯುತ್ತಾನೆ. ಹೌದಲ್ಲ......?</p>
 <p>ಹಾಗಾದರೆ ನಾವು ಗುಂಪಿನಲ್ಲಿ ಕೆಲವು ಸಾರಿ ಯಾಕೆ ಪೇಚಿಗೊಳಗಾಗುತ್ತೇವೆ? ಉದಾಹರಣೆಗೆ ನಾವು ನಮ್ಮ ಪರಿಚಯದವರನ್ನು ಭೇಟಿಮಾಡಲು ಹೋಗುತ್ತೇವೆ. ಅವರ ಮನೆ, ಅವರ ವೇಷಭೂಷಣ, ಭಾಷೆಯ ಬಳಕೆ ಮತ್ತು ಜೀವನ ಪದ್ಧತಿಯನ್ನು ನೋಡಿ ತತಕ್ಷಣ ಕೀಳರಿಮೆಗೆ ಅಥವಾ ಸ್ವವಿಶ್ವಾಸದ ಹುಸಿ ಹುಮ್ಮಸ್ಸಿಗೆ ಒಳಗಾಗುತ್ತೇವೆ. ಹುಮ್ಮಸ್ಸಿಗೊಳಗಾದವರು ತಾವೇನೋ ಸಾಧನೆ ಮಾಡಿದಂತೆ, ತಾವು ಇವರಿಗಿಂತ ಮೇಲು ಅನ್ನುವ ಭಾವನೆ; ಕೀಳರಿಮೆಗೊಳಗಾದವರು ತಾವೇನೋ ಸೋತಂತೆ, ಜೀವನದಲ್ಲಿ ಏನೂ ಸಾಧಿಸದ ಅವಿವೇಕಿಗಳಂತೆ ಭಾವಿಸುತ್ತಾರೆ. ಈ ಎರಡು ಭಾವನೆಗಳಿಗೆ ಮೂಲ ಕಾರಣ ನಾವೇ ನಮ್ಮ ಮನಸ್ಸಿನಲ್ಲಿ ಸೃಷ್ಟಿಸಿದ ಮೇಲೂ - ಕೀಳಿನ ಅಳತೆಗೋಲು!</p>
 <p>ಇದು ಬರೀ ಎರಡು ವ್ಯಕ್ತಿಗಳ ನಡುವೆ, ಎರಡು ಕುಟುಂಬಗಳ ನಡುವಿನ ಮಾತಲ್ಲ. ಇದು ಕೆಲ ದೇಶಗಳನ್ನೇ ಹುರಿದು ತಿಂದ ಮನಸ್ಥಿತಿ. ನಮ್ಮ ಇಡೀ ಜೀವನವನ್ನೇ ಈ ಮನಸ್ಥಿತಿಯಲ್ಲಿ ಕಳೆಯುವ ಸಾಧ್ಯತೆಯಿದೆ. ಈ ಮೇಲೂ - ಕೀಳಿನ ನಮ್ಮ ಅಳತೆಗೋಲು ಎಂತಹದ್ದು? ಎಲ್ಲಿಂದ ಸೃಷ್ಟಿಯಾಯಿತು? ಇದರ ಅವಶ್ಯಕತೆಯೇನು? ಸ್ವಲ್ಪ ಯೋಚಿಸಿ. ಮುಂದೆಂದಾದರೂ ನಿಮಗೆ ಈ ಸಾಮಾಜಿಕ ಪೇಚಿನ ಸನ್ನಿವೇಶ ಎದುರಾದರೆ ಮೀನುಗಾರ ಮತ್ತು ಕಾಡು ಮನುಷ್ಯನನ್ನೊಮ್ಮೆ ನೆನೆಸಿಕೊಳ್ಳಿ.</p></div></details>
+</div>
 <div class="shelf"><h3>Stories on the desk</h3><p lang="kn">ಏಳನೇ ಕೋಣೆ<br>ಭಯದ ನಿಜ ರೂಪ<br>ಯುದ್ಧ ಮತ್ತು ಶಾಂತಿ</p></div>
 </div></section>
 
-<style>
-.about{display:grid;grid-template-columns:240px 1fr;gap:48px}
-.photo{width:240px;height:300px;background:#e3e8ef;border:1px solid var(--rule);display:grid;place-items:center;font:500 68px Literata,serif;color:var(--pencil)}
-.cred{list-style:none;padding:0;margin:0}
-.cred li{padding:16px 0;border-top:1px solid var(--rule)}
-.cred strong{display:block}.cred span{color:var(--soft);font-size:15px}
-@media(max-width:700px){.about{grid-template-columns:1fr}}
-</style>
 <section id="about"><div class="wrap about">
 <figure class="photo"><span aria-hidden="true">MS</span><img src="photo.jpg" alt="Mahantesh Swami beside a wall sign reading Maha, The Quiet Editor" onerror="this.remove()"></figure>
 <div>
@@ -613,13 +667,6 @@ When a problem is "mine," the ego fuses with it — reasoning narrows, emotion t
 </ul>
 </div></div></section>
 
-<style>
-#readers{background:#fff;border-block:1px solid var(--rule)}
-.nums{display:flex;flex-wrap:wrap;gap:48px;margin:0}
-.nums div{display:flex;flex-direction:column-reverse}
-.nums dd{margin:0;font:500 48px/1.1 Literata,serif}
-.nums dt{color:var(--soft)}
-</style>
 <section id="readers"><div class="wrap">
 <h2>Readers so far</h2>
 <dl class="nums">
@@ -629,63 +676,12 @@ When a problem is "mine," the ego fuses with it — reasoning narrows, emotion t
 <p>Instagram figures cover 24 November to 23 December 2026. Small numbers, honestly counted. Come early.</p>
 </div></section>
 
-<style>
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:56px}
-footer{background:var(--ink);color:#fff;padding:36px 0}
-footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
-footer a{color:#fff}
-</style>
 <section id="subscribe"><div class="wrap two">
 <div><h2>Get each essay by email</h2><p>Subscribing is free and happens on Substack, so your address stays with them.</p><a class="btn" href="https://mahapriya.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></div>
 <div><h2>Support the writing</h2><p>Paid support is not open yet. For now, the best support is to send one essay to someone who needs it.</p></div>
 </div></section>
 <footer><div class="wrap"><a href="https://mahapriya.substack.com" target="_blank" rel="noopener">Substack</a><a href="https://www.instagram.com/mahanteshswami/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCZnXzfz4BV0E_KFfam34K_A" target="_blank" rel="noopener">YouTube</a><a href="https://aham0.substack.com" target="_blank" rel="noopener">Aham</a><span>Writing © Mahantesh Swami</span></div></footer>
 
-<style>
-:root{--indigo:#2b1a6b;--pink:#b5175c;--sun:#ffc033;--teal:#05655a;--coral:#b83a14}
-body{background:#fff}
-nav{background:#fff;border-bottom:0}
-nav::after{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--indigo),var(--pink),var(--coral),var(--sun),var(--teal))}
-header{background:linear-gradient(125deg,var(--indigo) 0%,#5b1a75 50%,var(--pink) 100%);color:#fff;padding:72px 0}
-header>.wrap>p.brand{color:var(--sun)}
-header>.wrap>p{color:#f6eaff}
-.sheet{background:#fff;color:var(--ink);border-left:8px solid var(--sun);border-radius:14px;padding:18px 24px;box-shadow:0 18px 40px rgba(20,5,60,.35)}
-.sheet .edit:last-child{border-bottom:0}
-header .btn{background:var(--sun);color:var(--indigo);border-radius:30px}
-header .btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
-#english{background:#fff7ea}
-#english h2{color:var(--indigo)}
-.toc{border-top:0;display:grid;gap:16px}
-.toc li{--c:var(--indigo);background:#fff;border:0;border-left:10px solid var(--c);border-radius:14px;padding:22px;box-shadow:0 6px 18px rgba(43,26,107,.09)}
-.toc li:nth-child(2){--c:var(--pink)}.toc li:nth-child(3){--c:var(--coral)}.toc li:nth-child(4){--c:var(--teal)}.toc li:nth-child(5){--c:#8a5a00}
-.toc time{color:var(--c);font-weight:700}
-.notes{gap:18px}
-.notes blockquote{border:0;border-radius:14px;padding:24px;background:var(--indigo);color:#fff}
-.notes blockquote:nth-child(2){background:var(--teal)}.notes blockquote:nth-child(3){background:var(--coral)}
-#kannada{background:linear-gradient(140deg,#8c1530,#b5175c);border-top-color:var(--sun)}
-#about{background:linear-gradient(140deg,#05655a,#0b4a6f);color:#fff}
-#about .about{grid-template-columns:320px 1fr;align-items:start;gap:64px}
-.photo{position:relative;margin:0;width:100%;max-width:320px;height:auto;aspect-ratio:4/5;border:6px solid #fff;border-radius:999px 999px 18px 18px;box-shadow:18px 18px 0 var(--sun);background:linear-gradient(160deg,var(--pink),var(--coral));color:#fff;overflow:hidden}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#about h2,#about h3{color:var(--sun)}
-.cred li{border-top-color:rgba(255,255,255,.3)}
-.cred span{color:#d5eeea}
-#readers{background:var(--sun);border:0}
-#readers .nums div{background:#fff;border-radius:18px;padding:22px 30px}
-#readers .nums dd{color:var(--pink)}
-#readers p{color:var(--ink)}
-#subscribe{background:#f1ecff}
-#subscribe h2{color:var(--indigo)}
-#subscribe .btn{background:var(--pink);border-radius:30px}
-footer{background:var(--indigo)}
-@media(max-width:700px){#about .about{grid-template-columns:1fr;gap:48px}.photo{justify-self:center;max-width:280px}}
-#about .about{grid-template-columns:440px 1fr;gap:56px}
-.photo{max-width:440px;aspect-ratio:794/559;border-radius:20px;box-shadow:14px 14px 0 var(--sun)}
-@media(max-width:900px){#about .about{grid-template-columns:1fr;gap:44px}.photo{justify-self:center;max-width:440px;width:calc(100% - 14px);justify-self:start}}
-</style>
-<script>
-document.querySelectorAll('.edit').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')));
-</script>
 <script>
 (()=>{const items=[...document.querySelectorAll('.nwall li')],btn=document.getElementById('more');let n=12;
 const show=()=>{items.forEach((li,i)=>li.hidden=i>=n);btn.hidden=n>=items.length;};
