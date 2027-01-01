@@ -930,7 +930,7 @@ When a problem is "mine," the ego fuses with it — reasoning narrows, emotion t
 <div><h3>Get each essay by email</h3><p>Subscribing is free and happens on Substack, so your address stays with them.</p><a class="btn" href="https://mahapriya.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></div>
 <div><h3>Support the writing</h3><p>Paid support is not open yet. For now, the best support is to send one essay to someone who needs it.</p></div>
 </div></div></section>
-<footer><div class="wrap"><a href="https://mahapriya.substack.com" target="_blank" rel="noopener">Substack</a><a href="https://www.instagram.com/mahanteshswami/" target="_blank" rel="noopener">Instagram</a><span>Writing © Mahantesh Swami</span></div></footer>
+<footer><div class="wrap"><a href="https://mahapriya.substack.com" target="_blank" rel="noopener">Substack</a><a href="https://www.instagram.com/mahanteshswami/" target="_blank" rel="noopener">Instagram</a><a id="mystats-link" href="https://mahanteshswami.goatcounter.com" target="_blank" rel="noopener" hidden>My stats</a><span>Writing © Mahantesh Swami</span></div></footer>
 
 <script>
 (()=>{const items=[...document.querySelectorAll('.nwall li')],btn=document.getElementById('more');let n=12;
@@ -970,6 +970,22 @@ open();
     }
     d.addEventListener('toggle',hit);hit();
   });
+})();
+</script>
+<script>
+// Owner-only shortcut: open the site with #mystats once to show it, #hidestats to remove it
+(function(){
+  function run(){
+    var on=false,h=location.hash;
+    try{
+      if(h==='#mystats')localStorage.setItem('mystats','1');
+      if(h==='#hidestats')localStorage.removeItem('mystats');
+      on=localStorage.getItem('mystats')==='1';
+    }catch(e){on=h==='#mystats';}
+    document.getElementById('mystats-link').hidden=!on;
+    if(h==='#mystats')document.querySelector('footer').scrollIntoView();
+  }
+  addEventListener('hashchange',run);run();
 })();
 </script>
 </body>
