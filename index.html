@@ -956,5 +956,21 @@ addEventListener('hashchange',open);
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)setTimeout(open,0)});
 open();
 })()</script>
+<script data-goatcounter="https://mahanteshswami.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+// Count which Kannada articles are opened (once per visit)
+(function(){
+  var seen={};
+  document.querySelectorAll('#kannada details[id]').forEach(function(d){
+    function hit(){
+      if(!d.open||seen[d.id])return;
+      if(!(window.goatcounter&&window.goatcounter.count)){setTimeout(hit,1000);return;}
+      seen[d.id]=1;
+      window.goatcounter.count({path:'article-'+d.id,title:d.querySelector('summary').firstChild.textContent.trim(),event:true});
+    }
+    d.addEventListener('toggle',hit);hit();
+  });
+})();
+</script>
 </body>
 </html>
