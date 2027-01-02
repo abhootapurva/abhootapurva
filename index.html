@@ -1079,7 +1079,6 @@ function el(tag,text,cls){var n=document.createElement(tag);if(text)n.textConten
 function post(body){return fetch(API,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw 0;return r})}
 var items=[];
 document.querySelectorAll('#kannada details[lang="kn"][id]').forEach(function(d){items.push({id:'kn-'+d.id,host:d.querySelector(':scope>div'),title:d.querySelector('summary').childNodes[0].textContent.trim(),t:L.kn})});
-document.querySelectorAll('#english .toc li').forEach(function(li){var a=li.querySelector('h3 a');if(!a)return;var slug=a.href.split('?')[0].replace(/\/+$/,'').split('/').pop().toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,90);var host=li.querySelector(':scope>div'),wrap=el('div');wrap.style.gridColumn='1/-1';host.appendChild(wrap);items.push({id:'en-'+slug,host:wrap,title:a.textContent.trim(),t:L.en})});
 document.querySelectorAll('.nwall li').forEach(function(li){var p=li.querySelector('p');if(!p)return;var tm=li.querySelector('time'),key=(tm?tm.getAttribute('datetime'):'')+'|'+p.textContent.trim();items.push({id:'note-'+hash(key),host:li,title:'Note: '+p.textContent.trim().slice(0,60),t:L.en})});
 var data={likes:{},comments:{}};
 items.forEach(function(it){
