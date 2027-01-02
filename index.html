@@ -1064,5 +1064,47 @@ open();
   addEventListener('hashchange',run);run();
 })();
 </script>
+<script>(function(){
+var API='https://script.google.com/macros/s/AKfycbyGzDZ_UP4nYqc1H7A49yNVGYsoQUJ8wNbylGiItdLavD3qUcgdBr7Vl2GYB0k-poW7/exec';
+if(!API||!window.fetch)return;
+var css=document.createElement('style');
+css.textContent='.react{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.react button{background:#fff;border:1px solid var(--rule);border-radius:20px;padding:5px 14px;font:600 14px/1.5 Karla,"Noto Serif Kannada",sans-serif;color:var(--soft);cursor:pointer}.react button:hover,.react button[aria-pressed=true],.react button[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}.talk{margin-top:12px;font-size:15px;white-space:normal}.talk[hidden]{display:none}.talk .c{border-top:1px solid var(--rule);padding:10px 0}.talk .c b{display:block}.talk .c span{white-space:pre-line;overflow-wrap:anywhere}.talk form{display:grid;gap:8px;max-width:520px;margin-top:10px}.talk input,.talk textarea{width:100%;box-sizing:border-box;border:1px solid var(--rule);border-radius:4px;padding:9px 11px;font:16px/1.5 Karla,"Noto Serif Kannada",sans-serif;color:var(--ink);background:#fff}.talk .btn{justify-self:start;font-size:15px}.talk small{color:var(--soft);font-size:13px}.talk .hp{position:absolute;left:-9999px}';
+document.head.appendChild(css);
+var L={en:{like:'Like',com:'Comments',name:'Your name',text:'Write a comment',send:'Send comment',note:'Your comment will appear after I approve it.',ok:'Thank you. Your comment will appear after I approve it.',bad:'That did not go through. Please try again.'},
+kn:{like:'ಇಷ್ಟವಾಯಿತು',com:'ಪ್ರತಿಕ್ರಿಯೆಗಳು',name:'ನಿಮ್ಮ ಹೆಸರು',text:'ನಿಮ್ಮ ಅನಿಸಿಕೆ ಬರೆಯಿರಿ',send:'ಕಳುಹಿಸಿ',note:'ನನ್ನ ಅನುಮೋದನೆಯ ನಂತರ ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆ ಕಾಣಿಸುತ್ತದೆ.',ok:'ಧನ್ಯವಾದಗಳು. ಅನುಮೋದನೆಯ ನಂತರ ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆ ಕಾಣಿಸುತ್ತದೆ.',bad:'ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ.'}};
+function hash(s){var h=5381,i;for(i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function el(tag,text,cls){var n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
+function post(body){return fetch(API,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw 0;return r})}
+var items=[];
+document.querySelectorAll('#kannada details[lang="kn"][id]').forEach(function(d){items.push({id:'kn-'+d.id,host:d.querySelector(':scope>div'),title:d.querySelector('summary').childNodes[0].textContent.trim(),t:L.kn})});
+document.querySelectorAll('#english .toc li').forEach(function(li){var a=li.querySelector('h3 a');if(!a)return;var slug=a.href.split('?')[0].replace(/\/+$/,'').split('/').pop().toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,90);var host=li.querySelector(':scope>div'),wrap=el('div');wrap.style.gridColumn='1/-1';host.appendChild(wrap);items.push({id:'en-'+slug,host:wrap,title:a.textContent.trim(),t:L.en})});
+document.querySelectorAll('.nwall li').forEach(function(li){var p=li.querySelector('p');if(!p)return;var tm=li.querySelector('time'),key=(tm?tm.getAttribute('datetime'):'')+'|'+p.textContent.trim();items.push({id:'note-'+hash(key),host:li,title:'Note: '+p.textContent.trim().slice(0,60),t:L.en})});
+var data={likes:{},comments:{}};
+items.forEach(function(it){
+ var t=it.t,row=el('div','','react'),like=el('button'),com=el('button'),box=el('div','','talk'),list=el('div'),form=el('form');
+ like.type=com.type='button';box.hidden=true;com.setAttribute('aria-expanded','false');
+ var name=el('input'),text=el('textarea'),hp=el('input','','hp'),send=el('button',t.send,'btn'),msg=el('small',t.note);
+ name.placeholder=t.name;name.required=true;name.maxLength=60;name.setAttribute('aria-label',t.name);
+ text.placeholder=t.text;text.required=true;text.maxLength=1500;text.rows=3;text.setAttribute('aria-label',t.text);
+ hp.name='website';hp.tabIndex=-1;hp.autocomplete='off';hp.setAttribute('aria-hidden','true');
+ send.type='submit';msg.setAttribute('role','status');
+ form.append(name,text,hp,send,msg);box.append(list,form);row.append(like,com);it.host.append(row,box);
+ it.draw=function(){
+  var n=data.likes[it.id]||0,c=data.comments[it.id]||[],done=get('liked-'+it.id)==='1';
+  like.textContent=(done?'♥ ':'♡ ')+t.like+(n?' '+n:'');like.setAttribute('aria-pressed',done);
+  com.textContent=t.com+(c.length?' '+c.length:'');
+  list.textContent='';c.forEach(function(x){var d=el('div','','c');d.append(el('b',x.name),el('span',x.text));list.appendChild(d)});
+ };
+ like.onclick=function(){if(get('liked-'+it.id)==='1')return;set('liked-'+it.id,'1');data.likes[it.id]=(data.likes[it.id]||0)+1;it.draw();
+  post({type:'like',id:it.id,title:it.title}).then(function(r){data.likes[it.id]=r.likes;it.draw()}).catch(function(){set('liked-'+it.id,'');data.likes[it.id]--;it.draw()})};
+ com.onclick=function(){box.hidden=!box.hidden;com.setAttribute('aria-expanded',!box.hidden)};
+ form.onsubmit=function(e){e.preventDefault();send.disabled=true;
+  post({type:'comment',id:it.id,title:it.title,name:name.value,text:text.value,website:hp.value}).then(function(){text.value='';msg.textContent=t.ok}).catch(function(){msg.textContent=t.bad}).then(function(){send.disabled=false})};
+ it.draw();
+});
+fetch(API).then(function(r){return r.json()}).then(function(d){data=d;items.forEach(function(i){i.draw()})}).catch(function(){});
+})()</script>
 </body>
 </html>
