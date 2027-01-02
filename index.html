@@ -105,6 +105,13 @@ footer span{margin-left:auto;color:#b9c2d6}
 #kannada details{scroll-margin-top:80px}
 .books summary .mins{margin-left:auto;padding:0 16px;white-space:nowrap;font:14px/1.5 "Noto Serif Kannada",serif;color:var(--soft)}
 .share{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.share .btn{font-size:15px}
+.toc details summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:120px 1fr auto;column-gap:20px;align-items:start}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary h3{margin:0}.toc summary:hover h3{color:var(--accent)}
+.toc summary::after{content:"+";grid-column:3;grid-row:1;font:400 28px/1 Karla,sans-serif;color:var(--accent)}
+.toc details[open] summary::after{content:"\2212"}
+.essay{padding:4px 0 0 140px}.essay p{margin:6px 0 16px}.essay .btn{font-size:15px}
+@media(max-width:520px){.toc details summary{grid-template-columns:1fr auto}.toc summary time{grid-column:1}.toc summary h3{grid-column:1}.toc summary::after{grid-column:2;grid-row:1/span 2}.essay{padding-left:0}}
 </style>
 </head>
 <body>
@@ -1064,6 +1071,15 @@ open();
   addEventListener('hashchange',run);run();
 })();
 </script>
+<script>
+/* English essays open like the Kannada articles: headline first, the rest on click */
+document.querySelectorAll('#english .toc li').forEach(function(li){
+ var box=li.querySelector(':scope>div'),time=li.querySelector('time'),h=li.querySelector('h3'),a=h&&h.querySelector('a'),p=li.querySelector('p');if(!box||!a)return;
+ var d=document.createElement('details'),sum=document.createElement('summary'),body=document.createElement('div'),read=document.createElement('a');
+ body.className='essay';read.className='btn';read.href=a.href;read.target='_blank';read.rel='noopener';read.textContent='Read the essay on Substack';
+ h.textContent=a.textContent;sum.append(h);if(time)sum.prepend(time);if(p)body.append(p);body.append(read);d.append(sum,body);box.replaceWith(d);
+});
+</script>
 <script>(function(){
 var API='https://script.google.com/macros/s/AKfycbyGzDZ_UP4nYqc1H7A49yNVGYsoQUJ8wNbylGiItdLavD3qUcgdBr7Vl2GYB0k-poW7/exec';
 if(!API||!window.fetch)return;
@@ -1079,7 +1095,7 @@ function el(tag,text,cls){var n=document.createElement(tag);if(text)n.textConten
 function post(body){return fetch(API,{method:'POST',body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw 0;return r})}
 var items=[];
 document.querySelectorAll('#kannada details[lang="kn"][id]').forEach(function(d){items.push({id:'kn-'+d.id,host:d.querySelector(':scope>div'),title:d.querySelector('summary').childNodes[0].textContent.trim(),t:L.kn})});
-document.querySelectorAll('#english .toc li').forEach(function(li){var a=li.querySelector('h3 a');if(!a)return;var slug=a.href.split('?')[0].replace(/\/+$/,'').split('/').pop().toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,90);var host=li.querySelector(':scope>div'),wrap=el('div');wrap.style.gridColumn='1/-1';host.appendChild(wrap);items.push({id:'en-'+slug,host:wrap,title:a.textContent.trim(),t:L.en})});
+document.querySelectorAll('#english .toc li').forEach(function(li){var a=li.querySelector('a[href]'),host=li.querySelector('.essay');if(!a||!host)return;var slug=a.href.split('?')[0].replace(/\/+$/,'').split('/').pop().toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,90);items.push({id:'en-'+slug,host:host,title:li.querySelector('h3').textContent.trim(),t:L.en})});
 document.querySelectorAll('.nwall li').forEach(function(li){var p=li.querySelector('p');if(!p)return;var tm=li.querySelector('time'),key=(tm?tm.getAttribute('datetime'):'')+'|'+p.textContent.trim();items.push({id:'note-'+hash(key),host:li,title:'Note: '+p.textContent.trim().slice(0,60),t:L.en})});
 var data={likes:{},comments:{}};
 items.forEach(function(it){
