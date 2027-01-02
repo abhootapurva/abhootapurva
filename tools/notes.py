@@ -1,4 +1,4 @@
-"""Copy new Substack Notes onto the website. Run by .github/workflows/notes.yml."""
+"""Copy new Substack Notes onto the website. Usage: python3 -I tools/notes.py feed.json  (feed saved from a browser; Substack refuses GitHub servers)."""
 import html, json, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 
