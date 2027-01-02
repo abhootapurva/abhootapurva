@@ -987,8 +987,46 @@ list.forEach(function(d){
  w.href='https://wa.me/?text='+encodeURIComponent(title+'\n'+url);
  var c=document.createElement('button');c.type='button';c.className='btn line';c.textContent='ಲಿಂಕ್ ನಕಲಿಸಿ';
  c.onclick=function(){navigator.clipboard.writeText(url).then(function(){c.textContent='ನಕಲಿಸಲಾಗಿದೆ'},function(){prompt('ಲಿಂಕ್',url)})};
- row.appendChild(w);row.appendChild(c);body.appendChild(row);
+ var i=document.createElement('button');i.type='button';i.className='btn line';i.textContent='Instagram ಸ್ಟೋರಿ';
+ var note=document.createElement('span');note.style.cssText='flex-basis:100%;font-size:14px;color:var(--soft)';
+ i.onclick=function(){shareStory(d.id,title,url,note)};
+ d.addEventListener('toggle',loadFonts);
+ row.appendChild(w);row.appendChild(i);row.appendChild(c);row.appendChild(note);body.appendChild(row);
 });
+function loadFonts(){if(document.fonts)document.fonts.load('700 80px "Noto Serif Kannada"','ಅ')}
+function storyImage(title){
+ var v=document.createElement('canvas'),x=v.getContext('2d');v.width=1080;v.height=1920;
+ x.fillStyle='#80202e';x.fillRect(0,0,1080,1920);
+ x.textAlign='center';x.fillStyle='#f4bc0c';
+ x.font='700 64px "Noto Serif Kannada",serif';x.fillText('ಅಭೂತಪೂರ್ವ',540,340);
+ x.fillRect(440,390,200,6);
+ x.fillStyle='#fff';x.font='700 80px "Noto Serif Kannada",serif';
+ var lines=[],line='';
+ title.split(/\s+/).forEach(function(word){
+  var t=line?line+' '+word:word;
+  if(line&&x.measureText(t).width>900){lines.push(line);line=word}else line=t;
+ });
+ lines.push(line);
+ var y=900-(lines.length-1)*70;
+ lines.forEach(function(l,n){x.fillText(l,540,y+n*140,960)});
+ x.fillStyle='#f4bc0c';x.font='48px "Noto Serif Kannada",serif';x.fillText('ಮಹಾಂತೇಶ ಸ್ವಾಮಿ',540,1500);
+ x.fillStyle='#fff';x.font='44px Karla,sans-serif';x.fillText('mahanteshswami.com',540,1590);
+ return v.toDataURL('image/png');
+}
+function shareStory(id,title,url,note){
+ var data=storyImage(title),bin=atob(data.split(',')[1]),bytes=new Uint8Array(bin.length);
+ for(var k=0;k<bin.length;k++)bytes[k]=bin.charCodeAt(k);
+ var file=new File([bytes],id+'-story.png',{type:'image/png'});
+ if(navigator.clipboard)navigator.clipboard.writeText(url).catch(function(){});
+ function save(){
+  var a=document.createElement('a');a.href=data;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+  note.textContent='ಚಿತ್ರ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ. Instagram ಸ್ಟೋರಿಗೆ ಸೇರಿಸಿ. Link sticker ಗೆ ಈ ವಿಳಾಸ: '+url;
+ }
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+  note.textContent='ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ. Instagram Stories ಆಯ್ಕೆಮಾಡಿ, Link sticker ನಲ್ಲಿ ಅಂಟಿಸಿ.';
+  navigator.share({files:[file]}).catch(function(e){if(e.name!=='AbortError')save()});
+ }else save();
+}
 function open(){var d=list.filter(function(x){return '#'+x.id===location.hash})[0];if(d){d.open=true;d.scrollIntoView()}}
 addEventListener('hashchange',open);
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)setTimeout(open,0)});
